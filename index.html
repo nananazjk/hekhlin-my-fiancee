@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Sayangku ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 🔥 ini juga penting */
+    overflow-y: auto;
+}
+
+/* AMplop */
+.envelope {
+    width: 200px;
+    height: 120px;
+    background: #ff4d6d;
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 60px solid #ff1a4d;
+}
+
+.box {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 320px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#letterPage {
+    display: none;
+    max-width: 500px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    opacity: 0;
+    transition: 1s;
+}
+
+#text {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* hati */
+.heart, .flower {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+}
+
+.flower {
+    font-size: 18px;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Amplop -->
+<div class="envelope" onclick="openEnvelope()"></div>
+
+<!-- Teka-teki -->
+<div id="riddlePage" class="box">
+    <h3>💖 Untukmu 💖</h3>
+    <p>
+    Ada satu nama yang belum nyata,<br>
+    tapi sudah sering kita bayangkan bersama.<br>
+    Nama yang mungkin akan kita panggil suatu hari nanti…<br><br>
+    Aku adalah…?
+    </p>
+
+    <input id="answer" placeholder="Jawabanmu..." />
+    <button onclick="checkAnswer()">Buka 💌</button>
+    <p id="hint"></p>
+</div>
+
+<!-- Surat -->
+<div id="letterPage">
+    <h2>Untuk Sayangku 💖</h2>
+    <p id="text"></p>
+
+    <button id="loveBtn" style="display:none;" onclick="loveResponse()">
+        Selalu sama aku ya 💖
+    </button>
+
+    <p id="response"></p>
+</div>
+
+<script>
+const correctAnswer = "adihera";
+let attempts = 0;
+
+// buka amplop
+function openEnvelope() {
+    document.querySelector(".envelope").style.display = "none";
+    document.getElementById("riddlePage").style.display = "block";
+}
+
+// cek password
+function checkAnswer() {
+    let user = document.getElementById("answer").value.toLowerCase().trim();
+    attempts++;
+
+    if (user === correctAnswer) {
+        document.getElementById("riddlePage").style.display = "none";
+
+        let letter = document.getElementById("letterPage");
+        letter.style.display = "block";
+
+        setTimeout(() => {
+            letter.style.opacity = "1";
+        }, 100);
+
+        startTyping();
+        showEffects();
+    } else {
+        if (attempts >= 3) {
+            document.getElementById("hint").innerText =
+            "Hint: nama akhir anak kita 💖";
+        }
+    }
+}
+
+// teks
+const message = `Hekhlin, my love...
+
+I might not have everything,
+tapi aku punya satu hal yang pasti
+aku ingin masa depan bersamamu.
+Bahkan dalam bayanganku,
+aku sudah melihat kita...
+dan sebuah nama kecil yang kita sebut bersama.
+
+I love you,
+more than yesterday, but less than tomorrow.
+
+Kamu bilang kamu kuat,
+berdiri tanpa goyah,
+seolah dunia tak pernah benar-benar menyentuh hatimu.
+
+Kamu tertawa seakan semuanya baik-baik saja,
+menyimpan lelah di balik diam,
+dan menyebut itu “aku baik kok”.
+
+Padahal aku tau
+di balik matamu yang tenang itu,
+ada anak kecil yang ingin dipeluk,
+ada hati yang diam-diam ingin dimanja.
+
+Sayangku…
+kamu tidak harus selalu jadi kuat.
+
+Tidak apa-apa kalau kamu ingin bersandar,
+tidak apa-apa kalau kamu ingin dipeluk lebih lama,
+tidak apa-apa kalau kamu ingin disayang
+tanpa harus pura-pura baik-baik saja.
+
+Dan…
+maaf, untuk semua salahku dulu...
+
+Aku di sini,
+untuk memastikan kamu merasa dicintai 💖`;
+
+let i = 0;
+function startTyping() {
+    let el = document.getElementById("text");
+
+    if (i < message.length) {
+        el.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(startTyping, 35);
+    } else {
+        document.getElementById("loveBtn").style.display = "inline-block";
+    }
+}
+
+// efek hati + bunga
+function showEffects() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.animationDuration = (3+Math.random()*3)+"s";
+        document.body.appendChild(heart);
+
+        let flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerHTML = "🌸";
+        flower.style.left = Math.random()*100+"vw";
+        flower.style.animationDuration = (4+Math.random()*3)+"s";
+        document.body.appendChild(flower);
+    }
+}
+
+// tombol akhir
+function loveResponse() {
+    document.getElementById("response").innerText =
+    "Terima kasih sudah tetap di sini… aku akan jaga kamu selalu 💖";
+}
+</script>
+
+</body>
+</html>
